@@ -1,6 +1,7 @@
 ---
 // src/pages/mahasiswa/pendaftaran-detail.astro
 import MahasiswaShell from "../../layouts/MahasiswaShell.astro";
+import DetailStepper from "../../components/mahasiswa/pendaftaran/DetailStepper.astro";
 
 const syaratAkademikFields = [
   { label: "Nama Lengkap", value: "Faisal Rahman" },
@@ -16,46 +17,37 @@ const dataStudiFields = [
   { label: "SKS Tempuh", value: "92 SKS" },
 ];
 
-const dokumenFields = [
+const requiredDokumenFields = [
   {
     label: "Transkrip Nilai",
-    required: true,
     value: "https://drive.google.com/file/d/1T4r5a6n7s8k9r0i1p",
     placeholder: "https://drive.google.com/file/d/...",
   },
-  {
-    label: "Surat Rekomendasi",
-    required: false,
-    value: "",
-    placeholder: "https://drive.google.com/file/d/...",
-  },
+];
+
+const optionalDokumenFields = [
   {
     label: "CV",
-    required: false,
     value: "https://drive.google.com/file/d/1A2B3C4D5E6F",
     placeholder: "https://drive.google.com/file/d/... (Opsional)",
   },
   {
     label: "Sertifikat",
-    required: false,
     value: "https://drive.google.com/file/d/7G8H9I0J",
     placeholder: "https://drive.google.com/file/d/...",
   },
   {
     label: "Lampiran 1",
-    required: false,
     value: "https://drive.google.com/file/d/lampiran1-sample",
     placeholder: "https://drive.google.com/file/d/...",
   },
   {
     label: "Lampiran 2",
-    required: false,
     value: "",
     placeholder: "https://drive.google.com/file/d/...",
   },
   {
     label: "Lampiran 3",
-    required: false,
     value: "",
     placeholder: "https://drive.google.com/file/d/...",
   },
@@ -63,12 +55,29 @@ const dokumenFields = [
 ---
 
 <MahasiswaShell
-  title="Detail Pendaftaran MBKM | Mahasiswa - FIK Udinus"
+  title="Detail Pendaftaran Kampus Berdampak | Mahasiswa - FIK Udinus"
   activeNav="pendaftaran"
-  pageTitle="Detail Pendaftaran MBKM"
+  pageTitle="Detail Pendaftaran Kampus Berdampak"
   breadcrumb="Detail Pendaftaran"
 >
-  <div class="w-full space-y-4">
+  <div
+    class="w-full space-y-4"
+    x-data={`{
+      currentStage: new URLSearchParams(window.location.search).get('stage') || 'pendaftaran',
+      programId: new URLSearchParams(window.location.search).get('program') || 'bk',
+      programs: {
+        bk: 'Bengkel Koding — Proyek Web & Mobile',
+        idss: 'IDSS Laboratory — Riset Decision Support & AI',
+        dicoding: 'Dicoding Indonesia — Asah AI & Software Engineering'
+      },
+      stages: ['pendaftaran', 'berkas', 'wawancara', 'hasil'],
+      setStage(s) { this.currentStage = s; },
+      stageIndex(k) { return this.stages.indexOf(k); },
+      isStepDone(k) { return this.stageIndex(this.currentStage) > this.stageIndex(k); },
+      isStepActive(k) { return this.currentStage === k; },
+      isStepPending(k) { return this.stageIndex(this.currentStage) < this.stageIndex(k); }
+    }`}
+  >
     <!-- Header Halaman (Selaras Dashboard & Pendaftaran) -->
     <header class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
       <div>
@@ -76,10 +85,11 @@ const dokumenFields = [
           Formulir Pendaftaran MBKM
         </h2>
         <p class="text-sm text-[#71717a] mt-0.5">
-          Program: Bengkel Koding — Proyek Web & Mobile
+          Program: <span x-text="programs[programId] || 'Bengkel Koding — Proyek Web & Mobile'">Bengkel Koding — Proyek Web & Mobile</span>
         </p>
       </div>
       <a
+        :href="'/mahasiswa/pendaftaran' + (currentStage ? '?stage=' + currentStage : '')"
         href="/mahasiswa/pendaftaran"
         class="inline-flex items-center gap-1.5 h-8 px-3 border border-[#e4e4e7] bg-white hover:bg-[#f4f4f5] text-[#09090b] text-xs font-medium rounded-md transition-colors self-start sm:self-auto shrink-0 shadow-none"
       >
@@ -87,6 +97,9 @@ const dokumenFields = [
         <span>Kembali</span>
       </a>
     </header>
+
+    <!-- Stepper Tracker 4 Tahap -->
+    <DetailStepper />
 
     <!-- Card Formulir Pendaftaran (Selaras Zinc & Brand Blue Tokens) -->
     <div class="rounded-xl border border-[#e4e4e7] bg-white text-[#09090b] shadow-none overflow-hidden">
@@ -144,11 +157,11 @@ const dokumenFields = [
               periode pendaftaran masih dibuka.
             </p>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
-            {dokumenFields.map((field) => (
+          <div class="space-y-4">
+            {requiredDokumenFields.map((field) => (
               <div class="space-y-1.5">
                 <label class="block text-xs font-medium text-[#09090b]">
-                  {field.label}{field.required && <span class="text-red-500"> *</span>}
+                  {field.label}<span class="text-red-500"> *</span>
                 </label>
                 <input
                   type="url"
@@ -158,6 +171,21 @@ const dokumenFields = [
                 />
               </div>
             ))}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
+              {optionalDokumenFields.map((field) => (
+                <div class="space-y-1.5">
+                  <label class="block text-xs font-medium text-[#09090b]">
+                    {field.label}
+                  </label>
+                  <input
+                    type="url"
+                    value={field.value}
+                    placeholder={field.placeholder}
+                    class="w-full h-9 px-3 rounded-md border border-[#e4e4e7] bg-white text-xs text-[#09090b] focus:border-[#0655a7] focus:ring-2 focus:ring-blue-100 outline-none transition-all placeholder:text-[#a1a1aa]"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       </div>
