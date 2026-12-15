@@ -56,7 +56,7 @@ function kopLaporan(doc: PdfDoc, periode: string): void {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9.5);
   doc.setTextColor(...REDUP);
-  doc.text(`Kampus Berdampak (MBKM)  ·  Periode ${periode}`, MARGIN, 33.5);
+  doc.text(`Kampus Berdampak  ·  Periode ${periode}`, MARGIN, 33.5);
 
   doc.setDrawColor(...BIRU);
   doc.setLineWidth(0.7);
@@ -86,7 +86,7 @@ function blokIdentitas(doc: PdfDoc, pasangan: Array<[string, string]>, yAwal: nu
 /** Catatan penutup pengganti blok tanda tangan: menegaskan dokumen dihasilkan sistem. */
 function catatanPenutup(doc: PdfDoc, yAwal: number): void {
   const teks =
-    "Laporan ini dihasilkan otomatis oleh sistem Logbook Kegiatan Kampus Berdampak (MBKM) dan tidak memerlukan tanda tangan.";
+    "Laporan ini dihasilkan otomatis oleh sistem Logbook Kegiatan Kampus Berdampak dan tidak memerlukan tanda tangan.";
   const baris = doc.splitTextToSize(teks, ISI_W - 12);
 
   doc.setDrawColor(...GARIS);
@@ -137,7 +137,7 @@ export function susunLaporan(doc: PdfDoc, entries: KegiatanLog[], p: Profil, tan
       ["Nama Mahasiswa", p.nama],
       ["NIM", p.nim],
       ["Program Studi", p.prodi],
-      ["Program MBKM", p.program],
+      ["Program Kampus Berdampak", p.program],
       ["Dosen Pembimbing", p.dospem],
       ["Periode Kegiatan", periode],
       ["Total Kegiatan", `${urut.length} kegiatan`],

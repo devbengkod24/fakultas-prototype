@@ -8,6 +8,11 @@ import {
   pengajuanAwal,
   pengajuanLengkap,
 } from "../../../data/mahasiswa/konversiData";
+import {
+  MATKUL_KONVERSI_STORAGE_KEY,
+  DEFAULT_MATKUL_KONVERSI,
+  NILAI_LAMA_TRANSKRIP,
+} from "../../../data/konversi/matkulKonversi";
 
 const json = (v: unknown) => JSON.stringify(v);
 const lengkap = buatPengajuan(pengajuanLengkap, "accept");
@@ -35,8 +40,19 @@ const ditolak = lengkap.map((m, i) =>
     selectedMatkul: '',
 
     init() {
+      this.katalog = this.muatKatalog();
       this.$watch('currentStep', () => this.refreshIcons());
       this.$watch('kelompokTersimpan', () => this.refreshIcons());
+    },
+    // Katalog = Mata Kuliah Konversi berstatus aktif yang dikelola Koordinator (menu KB / Matkul Konversi)
+    muatKatalog() {
+      let data = null;
+      try { data = JSON.parse(localStorage.getItem(${json(MATKUL_KONVERSI_STORAGE_KEY)}) || 'null'); } catch { data = null; }
+      const list = Array.isArray(data) ? data : ${json(DEFAULT_MATKUL_KONVERSI)};
+      const nilaiLama = ${json(NILAI_LAMA_TRANSKRIP)};
+      return list
+        .filter((m) => m.status === 'aktif')
+        .map((m) => ({ kode: m.kode, nama: m.nama, nilaiLama: nilaiLama[m.kode] ?? null }));
     },
     refreshIcons() { this.$nextTick(() => window.lucide && window.lucide.createIcons()); },
 

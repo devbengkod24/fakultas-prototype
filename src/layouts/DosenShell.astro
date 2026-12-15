@@ -28,10 +28,10 @@ const {
   subtitle = activeNav === 'dashboard' ? 'Berikut adalah data-data yang dapat Anda akses.' :
              activeNav === 'mahasiswa' ? 'Berikut adalah daftar mahasiswa bimbingan yang menjadi tanggung jawab Anda sebagai dosen pembimbing.' :
              activeNav === 'laporan-akhir' ? 'Berikut adalah daftar laporan akhir mahasiswa bimbingan.' :
-             activeNav === 'sidang' ? 'Kelola data pengajuan dan hasil sidang evaluasi MBKM.' :
+             activeNav === 'sidang' ? 'Kelola data pengajuan dan hasil sidang evaluasi Kampus Berdampak.' :
              activeNav === 'log-aktivitas' ? 'Log aktivitas mahasiswa bimbingan.' :
              '',
-  title = `${pageTitle} - MBKM`
+  title = `${pageTitle} - Kampus Berdampak`
 } = Astro.props;
 ---
 
@@ -140,7 +140,7 @@ const {
               <i data-lucide="graduation-cap" class="w-4 h-4"></i>
             </div>
             <div class="flex flex-col overflow-hidden leading-tight">
-              <span class="text-[13px] font-semibold text-[#0f172a] truncate">MBKM</span>
+              <span class="text-[13px] font-semibold text-[#0f172a] truncate">Kampus Berdampak</span>
               <span class="text-[11px] text-[#64748b] truncate">Dosen</span>
             </div>
           </div>

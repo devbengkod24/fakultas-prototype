@@ -24,6 +24,10 @@ export interface Student {
   nama: string;
   nim: string;
   prodi: string;
+  /** Metrik akademik (selaras detail pelamar koordinator: IPK, SKS Lulus, Semester). */
+  ipk: number;
+  sksLulus: number;
+  semester: number;
   email: string;
   telepon: string;
   terakhirBimbingan: string;
@@ -124,6 +128,9 @@ export const students: Student[] = [
     nama: "Wanda Putri Lestari",
     nim: "A11.2023.15257",
     prodi: "S1 Teknik Informatika",
+    ipk: 3.71,
+    sksLulus: 104,
+    semester: 6,
     email: "111202315257@mhs.dinus.ac.id",
     telepon: "082328498200",
     terakhirBimbingan: "14 Feb 2026",
@@ -208,6 +215,9 @@ export const students: Student[] = [
     nama: "Selfi Choiriyah",
     nim: "A11.2023.15154",
     prodi: "S1 Teknik Informatika",
+    ipk: 3.58,
+    sksLulus: 100,
+    semester: 6,
     email: "111202315154@mhs.dinus.ac.id",
     telepon: "088803904628",
     terakhirBimbingan: "16 Feb 2026",
@@ -298,6 +308,9 @@ export const students: Student[] = [
     nama: "Dimas Arya Pratama",
     nim: "A11.2023.14980",
     prodi: "S1 Teknik Informatika",
+    ipk: 3.46,
+    sksLulus: 98,
+    semester: 6,
     email: "111202314980@mhs.dinus.ac.id",
     telepon: "081390234112",
     terakhirBimbingan: "12 Feb 2026",
@@ -338,6 +351,9 @@ export const students: Student[] = [
     nama: "Evan William Setyawan",
     nim: "A11.2023.15006",
     prodi: "S1 Teknik Informatika",
+    ipk: 3.82,
+    sksLulus: 106,
+    semester: 6,
     email: "111202315006@mhs.dinus.ac.id",
     telepon: "081231083446",
     terakhirBimbingan: "10 Feb 2026",
@@ -379,6 +395,9 @@ export const students: Student[] = [
     nama: "Nurul Hidayah",
     nim: "A11.2023.15340",
     prodi: "S1 Sistem Informasi",
+    ipk: 3.64,
+    sksLulus: 102,
+    semester: 6,
     email: "111202315340@mhs.dinus.ac.id",
     telepon: "085712398455",
     terakhirBimbingan: "15 Feb 2026",

@@ -1,0 +1,133 @@
+---
+// src/components/admin/konversi/MatkulKonversiModals.astro
+// Modal Tambah/Edit (Create/Update) & Konfirmasi Hapus (Delete) Mata Kuliah Konversi.
+// Wajib dirender di dalam scope x-data="matkulKonversi". Gaya mengikuti ModalBuatPengumuman.
+const fieldCls = "w-full rounded-md border bg-white text-sm focus:outline-none focus:ring-1";
+const okCls = "'border-[#e4e4e7] focus:ring-[#0655a7]'";
+const errCls = "'border-rose-300 focus:ring-rose-400'";
+const btnOutlineCls =
+  "inline-flex items-center justify-center h-9 px-4 text-sm font-medium rounded-md border border-[#e4e4e7] bg-white hover:bg-[#f4f4f5] text-[#09090b] transition-colors";
+---
+
+<!-- 1. Modal Tambah / Edit Mata Kuliah -->
+<div
+  id="modal-matkul-konversi"
+  x-show="formOpen"
+  x-cloak
+  @keydown.escape.window="tutupForm()"
+  @click.self="tutupForm()"
+  class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+>
+  <div class="bg-white rounded-lg border border-[#e4e4e7] shadow-lg max-w-lg w-full p-6 space-y-4 text-sm">
+    <div class="flex items-center justify-between pb-3 border-b border-[#e4e4e7]">
+      <h3 class="text-lg font-semibold text-[#09090b]" x-text="isEdit ? 'Edit Mata Kuliah' : 'Tambah Mata Kuliah'"></h3>
+      <button type="button" @click="tutupForm()" class="text-[#71717a] hover:text-[#09090b] p-1 rounded-md" aria-label="Tutup modal">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <form @submit.prevent="simpan()" class="space-y-4" novalidate>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="col-span-2 space-y-1.5">
+          <label for="matkul-kode" class="font-medium text-[#09090b] text-sm">Kode Mata Kuliah *</label>
+          <input
+            id="matkul-kode"
+            name="kode"
+            type="text"
+            x-model="form.kode"
+            placeholder="Contoh: A11.54101"
+            class={`h-9 px-3 uppercase placeholder:normal-case ${fieldCls}`}
+            :class={`errors.kode ? ${errCls} : ${okCls}`}
+          />
+          <p x-show="errors.kode" x-cloak class="text-xs text-rose-600" x-text="errors.kode"></p>
+        </div>
+        <div class="space-y-1.5">
+          <label for="matkul-sks" class="font-medium text-[#09090b] text-sm">SKS *</label>
+          <input
+            id="matkul-sks"
+            name="sks"
+            type="number"
+            inputmode="numeric"
+            step="1"
+            :min="sksMin"
+            :max="sksMax"
+            x-model="form.sks"
+            placeholder="3"
+            class={`h-9 px-3 ${fieldCls}`}
+            :class={`errors.sks ? ${errCls} : ${okCls}`}
+          />
+        </div>
+      </div>
+      <p x-show="errors.sks" x-cloak class="-mt-2 text-xs text-rose-600" x-text="errors.sks"></p>
+
+      <div class="space-y-1.5">
+        <label for="matkul-nama" class="font-medium text-[#09090b] text-sm">Nama Mata Kuliah *</label>
+        <input
+          id="matkul-nama"
+          name="nama"
+          type="text"
+          x-model="form.nama"
+          placeholder="Contoh: Pemrograman Web Berbasis Komponen"
+          class={`h-9 px-3 ${fieldCls}`}
+          :class={`errors.nama ? ${errCls} : ${okCls}`}
+        />
+        <p x-show="errors.nama" x-cloak class="text-xs text-rose-600" x-text="errors.nama"></p>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="matkul-status" class="font-medium text-[#09090b] text-sm">Status *</label>
+        <select
+          id="matkul-status"
+          name="status"
+          x-model="form.status"
+          class={`h-9 px-3 border-[#e4e4e7] focus:ring-[#0655a7] ${fieldCls}`}
+        >
+          <option value="aktif">Aktif</option>
+          <option value="nonaktif">Nonaktif</option>
+        </select>
+        <p class="text-xs text-[#71717a]">Mata kuliah Nonaktif tidak muncul di pilihan mahasiswa.</p>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-4 border-t border-[#e4e4e7]">
+        <button type="button" @click="tutupForm()" class={btnOutlineCls}>Batal</button>
+        <button
+          type="submit"
+          class="inline-flex items-center justify-center gap-2 h-9 px-4 text-sm font-medium rounded-md bg-[#0655a7] hover:bg-[#0655a7]/90 text-white transition-colors"
+        >
+          Simpan
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 2. Modal Konfirmasi Hapus Mata Kuliah -->
+<div
+  id="modal-delete-matkul-konversi"
+  x-show="deleteTarget"
+  x-cloak
+  @click.self="deleteTarget = null"
+  class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+>
+  <div class="bg-white rounded-lg border border-[#e4e4e7] shadow-lg max-w-sm w-full p-6 space-y-4 text-sm">
+    <div class="space-y-1">
+      <h3 class="text-lg font-semibold text-[#09090b]">Konfirmasi Hapus</h3>
+      <p class="text-sm text-[#71717a] leading-relaxed">
+        Apakah Anda yakin ingin menghapus mata kuliah
+        <span class="font-semibold text-[#09090b]" x-text="deleteTarget ? ` ${deleteTarget.kode} – ${deleteTarget.nama}` : ''"></span>?
+        Tindakan ini tidak dapat dibatalkan.
+      </p>
+    </div>
+    <div class="flex items-center justify-end gap-2 pt-4 border-t border-[#e4e4e7]">
+      <button type="button" @click="deleteTarget = null" class={btnOutlineCls}>Batal</button>
+      <button
+        type="button"
+        id="btn-confirm-delete-matkul"
+        @click="hapus()"
+        class="inline-flex items-center justify-center h-9 px-4 text-sm font-medium rounded-md bg-red-600 hover:bg-red-700 text-white transition-colors"
+      >
+        Hapus
+      </button>
+    </div>
+  </div>
+</div>

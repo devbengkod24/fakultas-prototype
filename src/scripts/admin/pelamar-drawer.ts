@@ -423,7 +423,9 @@ function populateDrawerDokumenList(item) {
   const container = document.getElementById('drawer-dokumen-list');
   if (!container) return;
 
-  const docs = Array.isArray(item.links) && item.links.length > 0 ? item.links : [
+  // Ikuti dokumen aktif di Form Pendaftaran (lihat getLampiranAktif di pelamar-table.ts)
+  const linksAktif = typeof window.getLampiranAktif === 'function' ? window.getLampiranAktif(item) : item.links;
+  const docs = Array.isArray(item.links) && item.links.length > 0 ? (linksAktif || []) : [
     { label: 'CV (Curriculum Vitae)', subtitle: 'Berkas riwayat hidup pelamar', url: 'https://drive.google.com/file/d/cv/view', icon: 'file-text' },
     { label: 'Portofolio', subtitle: 'Dokumentasi hasil karya & proyek', url: 'https://drive.google.com/file/d/portfolio/view', icon: 'folder-open' }
   ];

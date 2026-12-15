@@ -2,8 +2,11 @@
 // src/pages/koordinator/logbook.astro
 import AdminShell from '../../layouts/AdminShell.astro';
 import { logbookKegiatanList } from '../../data/admin/logbook-kegiatan';
+import { dataMahasiswaKB } from '../../data/admin/data-mahasiswa';
+import BiodataMahasiswaCard from '../../components/admin/mahasiswa/BiodataMahasiswaCard.astro';
 
 const logbookJson = JSON.stringify(logbookKegiatanList);
+const biodataJson = JSON.stringify(dataMahasiswaKB);
 ---
 
 <AdminShell currentTab="logbook">
@@ -21,6 +24,13 @@ const logbookJson = JSON.stringify(logbookKegiatanList);
       isDocModalOpen: false,
       docPreview: { minggu: '', tanggal: '', deskripsi: '', dokumenNama: '', catatanDospem: '' },
       students: ${logbookJson},
+      biodataList: ${biodataJson},
+      // Biodata hanya tampil saat Detail dibuka dari menu Data Mahasiswa (?nim=...)
+      fromDataMahasiswa: new URLSearchParams(window.location.search).has('nim'),
+      get biodata() {
+        if (!this.fromDataMahasiswa || !this.selectedMhs) return null;
+        return this.biodataList.find((b) => b.nim === this.selectedMhs.nim) || null;
+      },
 
       get filteredStudents() {
         const q = (this.searchQuery || '').toLowerCase().trim();
@@ -287,7 +297,7 @@ const logbookJson = JSON.stringify(logbookKegiatanList);
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
           <span>Kembali</span>
         </button>
-        <h2 class="text-xl font-normal text-[#09090b] tracking-tight">Detail Logbook Kegiatan</h2>
+        <h2 class="text-xl font-normal text-[#09090b] tracking-tight" x-text="biodata ? 'Detail Mahasiswa' : 'Detail Logbook Kegiatan'">Detail Logbook Kegiatan</h2>
       </div>
 
       <!-- Card Ringkasan Mahasiswa -->
@@ -335,6 +345,9 @@ const logbookJson = JSON.stringify(logbookKegiatanList);
           </div>
         </div>
       </div>
+
+      <!-- Biodata Mahasiswa (read-only, dari menu Data Mahasiswa) -->
+      <BiodataMahasiswaCard />
 
       <!-- Timeline Riwayat Logbook -->
       <div class="space-y-4 pt-1">

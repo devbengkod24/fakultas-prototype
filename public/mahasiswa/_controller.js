@@ -194,15 +194,15 @@ function setupRouting() {
 
     // Pemetaan hash ke view ID (set file: null karena sudah statis)
     const routeConfig = {
-      "#dashboard": { id: "view-dashboard", file: null, title: "Dashboard Mahasiswa", subtitle: "Ringkasan timeline pendaftaran, status SuReKom, & progres MBKM.", bc: "Dashboard" },
-      "#pengumuman": { id: "view-pengumuman", file: null, title: "Papan Pengumuman MBKM", subtitle: "Broadcast informasi resmi dari Koordinator MBKM & Kontributor.", bc: "Pengumuman" },
+      "#dashboard": { id: "view-dashboard", file: null, title: "Dashboard Mahasiswa", subtitle: "Ringkasan timeline pendaftaran, status SuReKom, & progres Kampus Berdampak.", bc: "Dashboard" },
+      "#pengumuman": { id: "view-pengumuman", file: null, title: "Papan Pengumuman Kampus Berdampak", subtitle: "Broadcast informasi resmi dari Koordinator Kampus Berdampak & Kontributor.", bc: "Pengumuman" },
       "#katalog": { id: "view-katalog", file: "katalog.html", title: "Katalog Program Kontributor Resmi", subtitle: "Eksplorasi formasi riset & industri resmi FIK Udinus.", bc: "Katalog Program" },
-      "#form-pendaftaran": { id: "view-form-pendaftaran", file: "pendaftaran.html", title: "Form Pendaftaran MBKM (3 Tahap)", subtitle: "Validasi EWS, input tautan berkas GDrive, & draf konversi 20 SKS.", bc: "Form Pendaftaran" },
+      "#form-pendaftaran": { id: "view-form-pendaftaran", file: "pendaftaran.html", title: "Form Pendaftaran Kampus Berdampak (3 Tahap)", subtitle: "Validasi EWS, input tautan berkas GDrive, & draf konversi 20 SKS.", bc: "Form Pendaftaran" },
       "#status-pengajuan": { id: "view-status-pengajuan", file: "status.html", title: "Pelacakan Status & SuReKom Digital", subtitle: "Pantau seleksi kontributor & unduh dokumen SuReKom dekanat (PDF).", bc: "Status Pengajuan" },
       "#dosen-pembimbing": { id: "view-dosen-pembimbing", file: null, title: "Dosen Pembimbing", subtitle: "Informasi profil Dospem resmi UDI yang dialokasikan Koordinator & PIC kontributor.", bc: "Dosen Pembimbing" },
       "#logbook": { id: "view-logbook", file: null, title: "Logbook Kegiatan Mingguan", subtitle: "Jurnal mingguan, unggah tautan bukti kerja GDrive, & catatan review Dospem.", bc: "Logbook Kegiatan" },
       "#konversi-sks": { id: "view-konversi-sks", file: null, title: "Matriks Konversi SKS (20 SKS)", subtitle: "Pemantauan matriks mata kuliah ekuivalensi yang telah diverifikasi & dikunci.", bc: "Konversi SKS" },
-      "#sidang": { id: "view-sidang", file: null, title: "Sidang Evaluasi Akhir MBKM", subtitle: "Pendaftaran sidang akhir, draf laporan, jadwal penguji, & rekap nilai.", bc: "Sidang" },
+      "#sidang": { id: "view-sidang", file: null, title: "Sidang Evaluasi Akhir Kampus Berdampak", subtitle: "Pendaftaran sidang akhir, draf laporan, jadwal penguji, & rekap nilai.", bc: "Sidang" },
       "#sertifikat": { id: "view-sertifikat", file: null, title: "Sertifikat & Target Luaran Wajib", subtitle: "Unggah sertifikat resmi kontributor atau bukti publikasi ilmiah (DOI/LoA).", bc: "Sertifikat" },
       "#log-aktivitas": { id: "view-log-aktivitas", file: "log-aktivitas.html", title: "Log Aktivitas Mahasiswa", subtitle: "Audit trail riwayat tindakan mahasiswa pada ekosistem portal.", bc: "Log Aktivitas" }
     };
@@ -284,13 +284,13 @@ function openAnnouncementModal(id) {
 
   if (!modal) return;
   if (id === 1) {
-    if (badgesEl) badgesEl.innerHTML = '<span class="badge badge-danger">PENTING</span><span class="badge badge-primary">Koordinator MBKM</span>';
+    if (badgesEl) badgesEl.innerHTML = '<span class="badge badge-danger">PENTING</span><span class="badge badge-primary">Koordinator Kampus Berdampak</span>';
     if (titleEl) titleEl.innerText = "Jadwal Pembekalan Teknis & Verifikasi SuReKom Semester Genap 2025/2026";
     if (metaEl) metaEl.innerText = "Dipublikasikan: 10 Oktober 2025 • Oleh: Nurul Anisa Sri Winarsih, M.Cs";
     if (contentEl) contentEl.innerHTML = '<p>Diberitahukan kepada seluruh mahasiswa calon pendaftar program Kampus Berdampak, verifikasi berkas Surat Rekomendasi (SuReKom) dekanat ditutup pada tanggal 18 Oktober 2025 pukul 23:59 WIB.</p><p style="margin-top:8px;">Pastikan data akademik pada sistem EWS telah memenuhi kualifikasi minimal 100 SKS dan IPK 3.00. Mahasiswa yang lolos verifikasi SuReKom akan menerima salinan PDF digital bertanda tangan dekanat untuk dilampirkan ke kontributor.</p>';
   } else {
     if (badgesEl) badgesEl.innerHTML = '<span class="badge badge-success">Kontributor Resmi</span>';
-    if (titleEl) titleEl.innerText = "Detail Informasi Pengumuman Resmi MBKM";
+    if (titleEl) titleEl.innerText = "Detail Informasi Pengumuman Resmi Kampus Berdampak";
     if (metaEl) metaEl.innerText = "Dipublikasikan: Oktober 2025";
     if (contentEl) contentEl.innerHTML = "<p>Informasi teknis kegiatan dapat dikoordinasikan langsung melalui kanal komunikasi resmi kontributor atau Dosen Pembimbing.</p>";
   }
@@ -378,7 +378,7 @@ function recalculateSKS() {
 }
 
 function submitPendaftaranMBKM() {
-  alert("Pendaftaran Berhasil Diajukan!\nPermohonan SuReKom digital Anda telah diteruskan ke Koordinator MBKM.\nID Registrasi: MBKM-2025-0914");
+  alert("Pendaftaran Berhasil Diajukan!\nPermohonan SuReKom digital Anda telah diteruskan ke Koordinator Kampus Berdampak.\nID Registrasi: MBKM-2025-0914");
   if (window.location.pathname.includes("/mahasiswa/")) {
     window.location.href = "/mahasiswa/lamaran#status";
   } else {
@@ -422,13 +422,13 @@ function setApplicationStatus(stage) {
     1: {
       pill: "TAHAP 1: TERKIRIM — MENUNGGU REVIEW",
       title: "Formulir Pendaftaran Berhasil Dikirim",
-      desc: "Permohonan Anda telah diterima sistem. Koordinator MBKM akan meninjau kelayakan EWS dan menerbitkan SuReKom Dekanat.",
+      desc: "Permohonan Anda telah diterima sistem. Koordinator Kampus Berdampak akan meninjau kelayakan EWS dan menerbitkan SuReKom Dekanat.",
       bg: "#fffbeb", border: "#fde68a", textColor: "#92400e", leftBorder: "#d97706"
     },
     2: {
       pill: "TAHAP 2: REVIEW SUREKOM KOORDINATOR",
-      title: "SuReKom Sedang Diproses oleh Koordinator MBKM",
-      desc: "Koordinator MBKM sedang meninjau draf Surat Rekomendasi Dekanat Anda. Proses biasanya 1–3 hari kerja.",
+      title: "SuReKom Sedang Diproses oleh Koordinator Kampus Berdampak",
+      desc: "Koordinator Kampus Berdampak sedang meninjau draf Surat Rekomendasi Dekanat Anda. Proses biasanya 1–3 hari kerja.",
       bg: "#eff6ff", border: "#bfdbfe", textColor: "#1e40af", leftBorder: "#0655A7"
     },
     3: {
@@ -440,19 +440,19 @@ function setApplicationStatus(stage) {
     4: {
       pill: "TAHAP 4: REKOMENDASI KONTRIBUTOR TERKIRIM",
       title: "Kontributor Menyampaikan Rekomendasi ke Fakultas",
-      desc: "Bengkel Koding telah mengirimkan hasil seleksi dan kuota penerimaan ke Koordinator MBKM untuk approval akhir.",
+      desc: "Bengkel Koding telah mengirimkan hasil seleksi dan kuota penerimaan ke Koordinator Kampus Berdampak untuk approval akhir.",
       bg: "#eff6ff", border: "#bfdbfe", textColor: "#1e40af", leftBorder: "#0655A7"
     },
     5: {
       pill: "TAHAP 5: FINAL APPROVAL — DITERIMA!",
-      title: "Selamat! Anda Resmi Diterima sebagai Peserta Aktif MBKM",
-      desc: "Koordinator MBKM telah menerbitkan SK Peserta Aktif. Dospem telah ditetapkan. Silakan akses menu Logbook dan mulai kegiatan MBKM.",
+      title: "Selamat! Anda Resmi Diterima sebagai Peserta Aktif Kampus Berdampak",
+      desc: "Koordinator Kampus Berdampak telah menerbitkan SK Peserta Aktif. Dospem telah ditetapkan. Silakan akses menu Logbook dan mulai kegiatan Kampus Berdampak.",
       bg: "#f0fdf4", border: "#bbf7d0", textColor: "#166534", leftBorder: "#16a34a"
     },
     revisi: {
       pill: "PERLU PERBAIKAN — BERKAS PERLU DIREVISI",
       title: "Pengajuan Dikembalikan — Mohon Perbaiki Berkas",
-      desc: "Koordinator MBKM mengembalikan pengajuan Anda untuk perbaikan. Silakan baca catatan evaluasi di bawah dan kirim ulang sebelum batas waktu.",
+      desc: "Koordinator Kampus Berdampak mengembalikan pengajuan Anda untuk perbaikan. Silakan baca catatan evaluasi di bawah dan kirim ulang sebelum batas waktu.",
       bg: "#fff1f2", border: "#fecdd3", textColor: "#9f1239", leftBorder: "#e11d48"
     }
   };
@@ -604,7 +604,7 @@ function updateUI() {
       if (bannerBadge.parentElement) bannerBadge.parentElement.style.background = "rgba(255,255,255,0.2)";
     }
     if (bannerDesc) {
-      bannerDesc.innerText = "Data akademik Anda telah diverifikasi oleh sistem database. Anda memenuhi semua syarat untuk mendaftar Program MBKM Mandiri semester ini.";
+      bannerDesc.innerText = "Data akademik Anda telah diverifikasi oleh sistem database. Anda memenuhi semua syarat untuk mendaftar Program Kampus Berdampak Mandiri semester ini.";
     }
     if (heroBtn) {
       heroBtn.innerHTML = '<i data-lucide="file-edit"></i> Buka Pendaftaran Mandiri';
@@ -634,7 +634,7 @@ function updateUI() {
       if (bannerBadge.parentElement) bannerBadge.parentElement.style.background = "rgba(220,38,38,0.3)";
     }
     if (bannerDesc) {
-      bannerDesc.innerText = "Mohon maaf, Anda belum memenuhi syarat pendaftaran MBKM (Semester 6-8, IPK >= 3.00, SKS >= 100). Pendaftaran saat ini terkunci.";
+      bannerDesc.innerText = "Mohon maaf, Anda belum memenuhi syarat pendaftaran Kampus Berdampak (Semester 6-8, IPK >= 3.00, SKS >= 100). Pendaftaran saat ini terkunci.";
     }
     if (heroBtn) {
       heroBtn.innerHTML = '<i data-lucide="lock"></i> Pendaftaran Terkunci';
@@ -721,8 +721,8 @@ function updateTrackingUI() {
   if (st === "pending") {
     if (heroCard) heroCard.className = "status-hero pending";
     if (heroPill) heroPill.innerText = "STATUS: TAHAP 2 - REVIEW SUREKOM KOORDINATOR";
-    if (heroTitle) heroTitle.innerText = "Pendaftaran Sedang Ditinjau Koordinator MBKM";
-    if (heroDesc) heroDesc.innerText = "Koordinator MBKM prodi sedang memverifikasi kelayakan akademik dan draf konversi SKS Anda sebelum menerbitkan Surat Rekomendasi (SuReKom) digital.";
+    if (heroTitle) heroTitle.innerText = "Pendaftaran Sedang Ditinjau Koordinator Kampus Berdampak";
+    if (heroDesc) heroDesc.innerText = "Koordinator Kampus Berdampak prodi sedang memverifikasi kelayakan akademik dan draf konversi SKS Anda sebelum menerbitkan Surat Rekomendasi (SuReKom) digital.";
     if (feedbackBox) feedbackBox.style.display = "none";
     if (btnDownload) btnDownload.style.display = "none";
 
@@ -740,8 +740,8 @@ function updateTrackingUI() {
   } else if (st === "accepted") {
     if (heroCard) heroCard.className = "status-hero accepted";
     if (heroPill) heroPill.innerText = "STATUS: TAHAP 5 - FINAL APPROVAL KOORDINATOR (LOLOS)";
-    if (heroTitle) heroTitle.innerText = "Selamat! Anda Resmi Menjadi Peserta MBKM";
-    if (heroDesc) heroDesc.innerText = "Seluruh tahapan seleksi telah selesai. SuReKom telah disetujui, rekomendasi kontributor telah diterima, dan Koordinator MBKM telah memberikan approval final.";
+    if (heroTitle) heroTitle.innerText = "Selamat! Anda Resmi Menjadi Peserta Kampus Berdampak";
+    if (heroDesc) heroDesc.innerText = "Seluruh tahapan seleksi telah selesai. SuReKom telah disetujui, rekomendasi kontributor telah diterima, dan Koordinator Kampus Berdampak telah memberikan approval final.";
 
     if (feedbackBox) {
       feedbackBox.style.display = "block";

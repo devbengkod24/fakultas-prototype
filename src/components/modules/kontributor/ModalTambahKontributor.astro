@@ -12,7 +12,7 @@ const { openVar = 'openAddModal' } = Astro.props;
 <Modal
   openVar={openVar}
   title="Tambah Kontributor"
-  subtitle="Daftarkan entitas kontributor internal atau eksternal untuk program MBKM FIK."
+  subtitle="Daftarkan entitas kontributor internal atau eksternal untuk program Kampus Berdampak FIK."
   maxWidth="lg"
 >
   <form class="space-y-4 text-sm" @submit.prevent={`${openVar} = false`} x-data="{ kontributorType: 'internal' }">
