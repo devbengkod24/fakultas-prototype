@@ -19,7 +19,7 @@ export const DOSEN_PROFILE: DosenProfile = {
   kuotaMax: 8,
   kuotaTerpakai: 6,
   waGroupLink: "https://chat.whatsapp.com/demo-mbkm-dosen-muljono",
-  waGroupName: "Bimbingan MBKM 2026/2027 — Dr. Muljono"
+  waGroupName: "Bimbingan Kampus Berdampak 2026/2027 — Dr. Muljono"
 };
 
 export const MOCK_MAHASISWA_BINAAN: MahasiswaBinaan[] = [
@@ -335,13 +335,13 @@ export const MOCK_JADWAL_SIDANG: SidangDosen[] = [
 export const MOCK_PENGUMUMAN_DOSEN: PengumumanDosenItem[] = [
   {
     id: "pg-1",
-    judul: "Jadwal Pengisian Nilai Sidang Evaluasi Akhir MBKM Gasal 2026/2027",
+    judul: "Jadwal Pengisian Nilai Sidang Evaluasi Akhir Kampus Berdampak Gasal 2026/2027",
     tanggal: "16 Okt 2026",
     waktu: "08:30 WIB",
-    pengirim: "Nurul Anisa, M.Cs (Koordinator MBKM)",
+    pengirim: "Nurul Anisa, M.Cs (Koordinator Kampus Berdampak)",
     kategori: "Sidang Evaluasi",
     ringkasan: "Batas akhir penginputan nilai sidang evaluasi Dosen Pembimbing dan penutupan berita acara resmi prodi.",
-    kontenLengkap: "Diberitahukan kepada seluruh Dosen Pembimbing MBKM bahwa masa input nilai evaluasi akhir melalui portal dosen akan ditutup pada tanggal 30 Oktober 2026 pukul 23:59 WIB. Pastikan lembar penilaian dari mitra telah diverifikasi sebelum melakukan input nilai Dosen Pembimbing. Nilai akhir adalah rata-rata nilai Penyelia, Pembimbing, dan Penguji 2.",
+    kontenLengkap: "Diberitahukan kepada seluruh Dosen Pembimbing Kampus Berdampak bahwa masa input nilai evaluasi akhir melalui portal dosen akan ditutup pada tanggal 30 Oktober 2026 pukul 23:59 WIB. Pastikan lembar penilaian dari mitra telah diverifikasi sebelum melakukan input nilai Dosen Pembimbing. Nilai akhir adalah rata-rata nilai Penyelia, Pembimbing, dan Penguji 2.",
     lampiranNama: "Panduan_Input_Nilai_Sidang_MBKM.pdf",
     lampiranUrl: "https://example.com/panduan-nilai.pdf",
     isPinned: true
@@ -367,7 +367,7 @@ export const MOCK_PENGUMUMAN_DOSEN: PengumumanDosenItem[] = [
     pengirim: "Tim Kurikulum FIK",
     kategori: "Kebijakan Fakultas",
     ringkasan: "Template resmi naskah laporan akhir dan dokumen kelayakan konversi mata kuliah hingga 20 SKS.",
-    kontenLengkap: "Format penulisan laporan akhir MBKM disesuaikan dengan Capaian Pembelajaran Lulusan (CPL) program studi. Berkas draf wajib disetujui Dosen Pembimbing sebelum pendaftaran jadwal sidang dapat disahkan oleh koordinator.",
+    kontenLengkap: "Format penulisan laporan akhir Kampus Berdampak disesuaikan dengan Capaian Pembelajaran Lulusan (CPL) program studi. Berkas draf wajib disetujui Dosen Pembimbing sebelum pendaftaran jadwal sidang dapat disahkan oleh koordinator.",
     lampiranNama: "Template_Laporan_Akhir_MBKM_FIK.docx",
     lampiranUrl: "https://example.com/template-laporan.docx",
     isPinned: false

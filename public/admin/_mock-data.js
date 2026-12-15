@@ -31,6 +31,14 @@ const navMeta = {
     subtitle: 'Berikut data periode yang sinkron dengan database tahun ajaran pada SIADIN',
     actionButton: '',
   },
+  'matkul-konversi': {
+    label: 'KB / Matkul Konversi',
+    icon: 'book-open',
+    parent: 'mbkm',
+    title: 'Mata Kuliah Konversi',
+    subtitle: 'Kelola daftar mata kuliah yang dapat dipilih mahasiswa untuk konversi SKS.',
+    actionButton: '<button type="button" onclick="window.dispatchEvent(new CustomEvent(\'matkul-konversi:tambah\'))" class="inline-flex items-center gap-2 h-9 px-4 text-sm font-medium rounded-md bg-[#0655a7] hover:bg-[#0655a7]/90 text-white transition-colors shadow-none"><i data-lucide="plus" class="w-4 h-4"></i><span>Tambah Mata Kuliah</span></button>',
+  },
   'form-pendaftaran': {
     label: 'KB / Form Pendaftaran',
     icon: 'clipboard-list',
@@ -148,6 +156,14 @@ const navMeta = {
     parent: 'sidang',
     title: 'Hasil Sidang Kampus Berdampak',
     subtitle: 'Berikut data sidang yang sudah diploting jadwalnya.',
+  },
+  'tata-tertib-sidang': {
+    label: 'Sidang KP / Tata Tertib Sidang',
+    icon: 'scroll-text',
+    parent: 'sidang',
+    title: 'Tata Tertib Sidang',
+    subtitle: 'Kelola ketentuan sidang yang ditampilkan kepada mahasiswa pada menu Sidang.',
+    actionButton: '<button type="button" onclick="window.dispatchEvent(new CustomEvent(\'tata-tertib:tambah\'))" class="inline-flex items-center gap-2 h-9 px-4 text-sm font-medium rounded-md bg-[#0655a7] hover:bg-[#0655a7]/90 text-white transition-colors shadow-none"><i data-lucide="plus" class="w-4 h-4"></i><span>Tambah Tata Tertib</span></button>',
   },
   sertifikat: {
     label: 'Sertifikat',

@@ -2,6 +2,7 @@
 // src/components/mahasiswa/sidang/TabJadwalHasil.astro
 import { cn } from "../../../utils/cn";
 import type { SidangData } from "../../../data/mahasiswa/sidangData";
+import LaporanFinalSidang from "./LaporanFinalSidang.astro";
 
 interface Props {
   data: SidangData;
@@ -33,7 +34,7 @@ const { data } = Astro.props;
     <div class="flex items-center justify-between pb-3 border-b border-[#e4e4e7] flex-wrap gap-2">
       <div>
         <h2 class="text-base font-semibold text-[#09090b]">Jadwal Pelaksanaan Sidang</h2>
-        <p class="text-xs text-[#71717a] leading-relaxed">Waktu dan lokasi evaluasi akhir program MBKM</p>
+        <p class="text-xs text-[#71717a] leading-relaxed">Waktu dan lokasi evaluasi akhir program Kampus Berdampak</p>
       </div>
       <span class="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs px-2.5 py-0.5 rounded-md font-semibold">
         Terkonfirmasi
@@ -136,6 +137,9 @@ const { data } = Astro.props;
       </div>
     </div>
 
+    <!-- Laporan Final (hasil revisi + ttd mitra), tepat di bawah Tim Penguji -->
+    <LaporanFinalSidang />
+
     <!-- Tombol Aksi Jadwal -->
     <div class="pt-3 border-t border-[#e4e4e7] flex items-center justify-end gap-2.5 flex-wrap">
       <button
@@ -145,66 +149,6 @@ const { data } = Astro.props;
       >
         <i data-lucide="info" class="w-4 h-4"></i>
         <span>Tata Tertib Sidang</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- Card 2: Rekap Nilai -->
-  <div class="bg-white border border-[#e4e4e7] rounded-xl p-5 space-y-4">
-    <div class="flex items-center justify-between pb-3 border-b border-[#e4e4e7] flex-wrap gap-2">
-      <div>
-        <h2 class="text-base font-semibold text-[#09090b]">Rekapitulasi Nilai</h2>
-        <p class="text-xs text-[#71717a] leading-relaxed">Nilai komposit akhir dari Dosen Pembimbing dan Penguji</p>
-      </div>
-      <span class="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs px-2.5 py-0.5 rounded-md font-semibold">
-        {data.hasil.status}
-      </span>
-    </div>
-
-    <!-- Tabel Rincian Nilai Komponen -->
-    <div class="rounded-lg border border-[#e4e4e7] overflow-hidden bg-white">
-      <div class="overflow-x-auto">
-        <table class="w-full min-w-[560px] text-left border-collapse">
-          <thead>
-            <tr class="bg-[#fafafa] border-b border-[#e4e4e7] text-xs font-semibold text-[#71717a] uppercase tracking-wider">
-              <th class="w-14 h-11 px-3 text-center font-semibold">No.</th>
-              <th class="h-11 px-4 text-left font-semibold">Komponen Penilaian</th>
-              <th class="h-11 px-4 text-left font-semibold">Penilai</th>
-              <th class="w-28 h-11 px-4 text-right font-semibold">Nilai</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-[#e4e4e7]">
-            {data.hasil.komponen.map((komp, idx) => (
-              <tr class="hover:bg-[#f4f4f5]/60 transition-colors">
-                <td class="w-14 px-3 py-3.5 text-center align-middle text-xs font-medium text-[#71717a]">{idx + 1}</td>
-                <td class="px-4 py-3.5 align-middle text-xs font-semibold text-[#09090b]">{komp.nama}</td>
-                <td class="px-4 py-3.5 align-middle text-xs text-[#71717a]">{komp.penilai}</td>
-                <td class="w-28 px-4 py-3.5 align-middle text-right text-xs font-semibold text-[#09090b] tabular-nums">{komp.nilai}</td>
-              </tr>
-            ))}
-          </tbody>
-          <tfoot>
-            <tr class="bg-[#fafafa] border-t border-[#e4e4e7]">
-              <td colspan="3" class="px-4 py-3.5 text-xs font-semibold text-[#09090b]">Nilai Akhir (rata-rata)</td>
-              <td class="w-28 px-4 py-3.5 text-right text-xs font-bold text-[#09090b] tabular-nums">{data.hasil.nilaiAkhir}</td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
-    </div>
-
-    <!-- Catatan & Tombol Cetak -->
-    <div class="pt-3 border-t border-[#e4e4e7] flex items-center justify-between flex-wrap gap-3">
-      <p class="text-xs text-[#71717a] max-w-md leading-relaxed">
-        {data.hasil.catatan}
-      </p>
-      <button
-        type="button"
-        onclick="cetakBukti()"
-        class="inline-flex items-center gap-2 h-9 px-4 rounded-md bg-[#0655a7] hover:bg-[#114d91] text-white text-xs font-semibold shadow-none transition-colors"
-      >
-        <i data-lucide="printer" class="w-4 h-4"></i>
-        <span>Cetak Bukti Hasil Sidang</span>
       </button>
     </div>
   </div>

@@ -649,9 +649,8 @@ import AdminShell from '../../layouts/AdminShell.astro';
           const tglText = this.formatTanggalIndo(first.jadwal.tanggal);
           const waktuText = (first.jadwal.jam || '').split(' - ')[0].replace(':', '.');
           const pengujiLines = [first.penguji_1?.nama, first.penguji_2?.nama].filter(Boolean).join('<br>');
-          const ruangText = first.gmeet
-            ? `Google Meet<br><span style='font-size:9px;word-break:break-all;'>${first.gmeet.replace('https://', '')}</span>`
-            : 'Google Meet / Zoom';
+          // Link Google Meet tidak dicantumkan di undangan (cukup diakses dari sistem)
+          const ruangText = 'Google Meet';
 
           const rowsHtml = block.map((row, rIdx) => {
             const noTelp = row.mahasiswa.telepon || ('08' + String(row.mahasiswa.nim).replace(/\D/g, '').padStart(10, '1').slice(-10));
@@ -1100,9 +1099,12 @@ import AdminShell from '../../layouts/AdminShell.astro';
                     :href="item.gmeet"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-xs font-medium text-[#0655a7] hover:underline whitespace-nowrap"
-                    x-text="item.gmeet.replace('https://', '')"
-                  ></a>
+                    :title="item.gmeet"
+                    class="inline-flex items-center gap-1 text-xs font-medium text-[#0655a7] hover:underline whitespace-nowrap"
+                  >
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>Link</span>
+                  </a>
                 </template>
                 <template x-if="!item.gmeet">
                   <span class="text-[#71717a] text-xs">-</span>

@@ -1,15 +1,59 @@
 ---
 // src/components/mahasiswa/sidang/DokumenPersyaratanSidang.astro
-// 4 field inputs: Judul Laporan, File Laporan Akhir, Link Video Sosial Media, Foto Lembar Bimbingan MBKM
+// Field wajib: Judul Laporan, File Laporan Akhir, Link Video Sosial Media
+// Field opsional: Nilai Penyelia (float), Link Nilai Penyelia, Link Sertifikat Mitra
+// Data disimpan ke localStorage agar tetap tampil setelah halaman dimuat ulang.
+import { cn } from "../../../utils/cn";
+import {
+  SIDANG_STORAGE_KEYS,
+  NILAI_PENYELIA_MIN,
+  NILAI_PENYELIA_MAX,
+} from "../../../data/sidang/sidangStorage";
+
+const inputCls =
+  "w-full h-9 px-3 rounded-md border bg-white text-xs text-[#09090b] placeholder:text-[#a1a1aa] focus:outline-none focus:ring-2 transition-all";
+const okCls = "border-[#e4e4e7] focus:border-[#0655a7] focus:ring-blue-100";
+const errCls = "border-rose-300 focus:border-rose-400 focus:ring-rose-100";
+const labelCls = "block text-xs font-medium text-[#09090b]";
+const hintCls = "text-[11px] text-[#71717a]";
+const errTextCls = "text-[11px] text-rose-600";
 ---
 
 <div
   class="bg-white border border-[#e4e4e7] rounded-xl"
   x-data={`{
-    judulLaporan: '',
-    fileLaporan: '',
-    linkVideo: '',
-    fotoLembar: ''
+    storageKey: ${JSON.stringify(SIDANG_STORAGE_KEYS.dokumen)},
+    min: ${NILAI_PENYELIA_MIN},
+    max: ${NILAI_PENYELIA_MAX},
+    form: { judulLaporan: '', fileLaporan: '', linkVideo: '', nilaiPenyelia: '', linkNilaiPenyelia: '', linkSertifikat: '' },
+    tersimpan: null,
+    init() {
+      try { this.tersimpan = JSON.parse(localStorage.getItem(this.storageKey) || 'null'); } catch { this.tersimpan = null; }
+      if (this.tersimpan) this.form = { ...this.form, ...this.tersimpan };
+    },
+    isUrl(v) {
+      try { const u = new URL(v); return u.protocol === 'http:' || u.protocol === 'https:'; } catch { return false; }
+    },
+    get nilaiValid() {
+      const v = String(this.form.nilaiPenyelia ?? '').trim();
+      if (!v) return true;
+      const n = Number(v.replace(',', '.'));
+      return Number.isFinite(n) && n >= this.min && n <= this.max;
+    },
+    get linkNilaiValid() { return !this.form.linkNilaiPenyelia || this.isUrl(this.form.linkNilaiPenyelia); },
+    get linkSertifikatValid() { return !this.form.linkSertifikat || this.isUrl(this.form.linkSertifikat); },
+    get opsionalValid() { return this.nilaiValid && this.linkNilaiValid && this.linkSertifikatValid; },
+    simpan() {
+      if (!this.opsionalValid) return;
+      const v = String(this.form.nilaiPenyelia ?? '').trim();
+      this.form.nilaiPenyelia = v ? String(Number(v.replace(',', '.'))) : '';
+      localStorage.setItem(this.storageKey, JSON.stringify(this.form));
+      this.tersimpan = { ...this.form };
+      alert('Dokumen berhasil disimpan!');
+    },
+    batal() {
+      this.form = { judulLaporan: '', fileLaporan: '', linkVideo: '', nilaiPenyelia: '', linkNilaiPenyelia: '', linkSertifikat: '', ...(this.tersimpan || {}) };
+    }
   }`}
 >
   <div class="px-5 py-4 border-b border-[#e4e4e7]">
@@ -20,61 +64,76 @@
   <div class="px-5 py-5 space-y-4">
     <!-- 1. Judul Laporan -->
     <div class="space-y-1.5">
-      <label for="judul-laporan" class="block text-xs font-medium text-[#09090b]">
-        Judul Laporan <span class="text-red-500">*</span>
-      </label>
-      <input
-        id="judul-laporan"
-        type="text"
-        x-model="judulLaporan"
-        placeholder="Masukkan judul laporan akhir MBKM Anda"
-        class="w-full h-9 px-3 rounded-md border border-[#e4e4e7] bg-white text-xs text-[#09090b] placeholder:text-[#a1a1aa] focus:outline-none focus:border-[#0655a7] focus:ring-2 focus:ring-blue-100 transition-all"
-      />
+      <label for="judul-laporan" class={labelCls}>Judul Laporan <span class="text-red-500">*</span></label>
+      <input id="judul-laporan" type="text" x-model="form.judulLaporan" placeholder="Masukkan judul laporan akhir Kampus Berdampak Anda" class={cn(inputCls, okCls)} />
     </div>
 
     <!-- 2. File Laporan Akhir -->
     <div class="space-y-1.5">
-      <label for="file-laporan" class="block text-xs font-medium text-[#09090b]">
-        File Laporan Akhir <span class="text-red-500">*</span>
-      </label>
-      <input
-        id="file-laporan"
-        type="text"
-        x-model="fileLaporan"
-        placeholder="https://drive.google.com/file/d/... (PDF)"
-        class="w-full h-9 px-3 rounded-md border border-[#e4e4e7] bg-white text-xs text-[#09090b] placeholder:text-[#a1a1aa] focus:outline-none focus:border-[#0655a7] focus:ring-2 focus:ring-blue-100 transition-all"
-      />
-      <p class="text-[11px] text-[#71717a]">Unggah file PDF laporan ke Google Drive dan salin tautannya di sini.</p>
+      <label for="file-laporan" class={labelCls}>File Laporan Akhir <span class="text-red-500">*</span></label>
+      <input id="file-laporan" type="text" x-model="form.fileLaporan" placeholder="https://drive.google.com/file/d/... (PDF)" class={cn(inputCls, okCls)} />
+      <p class={hintCls}>Unggah file PDF laporan ke Google Drive dan salin tautannya di sini.</p>
     </div>
 
     <!-- 3. Link Video Sosial Media -->
     <div class="space-y-1.5">
-      <label for="link-video" class="block text-xs font-medium text-[#09090b]">
-        Link Video Sosial Media <span class="text-red-500">*</span>
-      </label>
-      <input
-        id="link-video"
-        type="url"
-        x-model="linkVideo"
-        placeholder="https://www.instagram.com/reel/... atau https://youtube.com/shorts/..."
-        class="w-full h-9 px-3 rounded-md border border-[#e4e4e7] bg-white text-xs text-[#09090b] placeholder:text-[#a1a1aa] focus:outline-none focus:border-[#0655a7] focus:ring-2 focus:ring-blue-100 transition-all"
-      />
-      <p class="text-[11px] text-[#71717a]">Tautan video dokumentasi kegiatan di Instagram, YouTube, atau TikTok.</p>
+      <label for="link-video" class={labelCls}>Link Video Sosial Media <span class="text-red-500">*</span></label>
+      <input id="link-video" type="url" x-model="form.linkVideo" placeholder="https://www.instagram.com/reel/... atau https://youtube.com/shorts/..." class={cn(inputCls, okCls)} />
+      <p class={hintCls}>Tautan video dokumentasi kegiatan di Instagram, YouTube, atau TikTok.</p>
     </div>
 
-    <!-- 4. Foto Lembar Bimbingan MBKM -->
+    <!-- 4. Nilai Penyelia (opsional, angka desimal) -->
     <div class="space-y-1.5">
-      <label for="foto-lembar" class="block text-xs font-medium text-[#09090b]">
-        Foto Lembar Bimbingan MBKM <span class="text-red-500">*</span>
-      </label>
+      <label for="nilai-penyelia" class={labelCls}>Nilai Penyelia <span class="text-[#71717a] font-normal">(Opsional)</span></label>
       <input
-        id="foto-lembar"
-        type="text"
-        x-model="fotoLembar"
-        placeholder="https://drive.google.com/file/d/... (JPG/PNG)"
-        class="w-full h-9 px-3 rounded-md border border-[#e4e4e7] bg-white text-xs text-[#09090b] placeholder:text-[#a1a1aa] focus:outline-none focus:border-[#0655a7] focus:ring-2 focus:ring-blue-100 transition-all"
+        id="nilai-penyelia"
+        name="nilaiPenyelia"
+        type="number"
+        inputmode="decimal"
+        step="0.01"
+        min={NILAI_PENYELIA_MIN}
+        max={NILAI_PENYELIA_MAX}
+        x-model="form.nilaiPenyelia"
+        placeholder="Contoh: 87.5"
+        class={inputCls}
+        :class={`nilaiValid ? '${okCls}' : '${errCls}'`}
       />
-      <p class="text-[11px] text-[#71717a]">Unggah foto lembar bimbingan ke Google Drive dan salin tautannya di sini.</p>
+      <p x-show="nilaiValid" class={hintCls}>Isi jika mitra memberikan nilai penyelia (skala {NILAI_PENYELIA_MIN}–{NILAI_PENYELIA_MAX}, boleh desimal).</p>
+      <p x-show="!nilaiValid" x-cloak class={errTextCls}>Nilai harus berupa angka antara {NILAI_PENYELIA_MIN} dan {NILAI_PENYELIA_MAX}.</p>
+    </div>
+
+    <!-- 5. Link Nilai Penyelia dari Mitra (opsional) -->
+    <div class="space-y-1.5">
+      <label for="link-nilai-penyelia" class={labelCls}>Link Nilai Penyelia dari Mitra <span class="text-[#71717a] font-normal">(Opsional)</span></label>
+      <input
+        id="link-nilai-penyelia"
+        name="linkNilaiPenyelia"
+        type="url"
+        inputmode="url"
+        x-model.trim="form.linkNilaiPenyelia"
+        placeholder="https://drive.google.com/file/d/... (PDF)"
+        class={inputCls}
+        :class={`linkNilaiValid ? '${okCls}' : '${errCls}'`}
+      />
+      <p x-show="linkNilaiValid" class={hintCls}>Tautan dokumen lembar nilai penyelia yang diterbitkan mitra.</p>
+      <p x-show="!linkNilaiValid" x-cloak class={errTextCls}>Format tautan tidak valid. Gunakan tautan lengkap yang diawali http:// atau https://.</p>
+    </div>
+
+    <!-- 6. Link Sertifikat dari Mitra (opsional) -->
+    <div class="space-y-1.5">
+      <label for="link-sertifikat" class={labelCls}>Link Sertifikat dari Mitra <span class="text-[#71717a] font-normal">(Opsional)</span></label>
+      <input
+        id="link-sertifikat"
+        name="linkSertifikat"
+        type="url"
+        inputmode="url"
+        x-model.trim="form.linkSertifikat"
+        placeholder="https://drive.google.com/file/d/... (PDF)"
+        class={inputCls}
+        :class={`linkSertifikatValid ? '${okCls}' : '${errCls}'`}
+      />
+      <p x-show="linkSertifikatValid" class={hintCls}>Tautan sertifikat penyelesaian program yang diterbitkan mitra.</p>
+      <p x-show="!linkSertifikatValid" x-cloak class={errTextCls}>Format tautan tidak valid. Gunakan tautan lengkap yang diawali http:// atau https://.</p>
     </div>
   </div>
 
@@ -82,14 +141,16 @@
   <div class="px-5 py-3.5 border-t border-[#e4e4e7] bg-[#fafafa] flex items-center justify-end gap-2">
     <button
       type="button"
+      @click="batal()"
       class="h-8 px-3.5 rounded-md border border-[#e4e4e7] bg-white hover:bg-[#f4f4f5] text-[#09090b] text-xs font-medium transition-colors cursor-pointer shadow-none"
     >
       Batal
     </button>
     <button
       type="button"
-      @click="alert('Dokumen berhasil disimpan!')"
-      class="h-8 px-4 rounded-md bg-[#0655a7] hover:bg-[#114d91] text-white text-xs font-medium transition-colors cursor-pointer shadow-none"
+      @click="simpan()"
+      :disabled="!opsionalValid"
+      class="h-8 px-4 rounded-md bg-[#0655a7] hover:bg-[#114d91] text-white text-xs font-medium transition-colors cursor-pointer shadow-none disabled:opacity-50 disabled:cursor-not-allowed"
     >
       Simpan Dokumen
     </button>

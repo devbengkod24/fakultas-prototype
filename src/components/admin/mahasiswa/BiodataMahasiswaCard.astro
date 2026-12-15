@@ -1,0 +1,58 @@
+---
+// src/components/admin/mahasiswa/BiodataMahasiswaCard.astro
+// Kartu biodata mahasiswa (read-only) untuk halaman Detail dari menu Data Mahasiswa.
+// Wajib dirender di dalam scope x-data yang memiliki getter `biodata` (lihat koordinator/logbook.astro).
+const labelCls = "text-xs text-[#71717a]";
+const valueCls = "mt-0.5 text-sm font-medium text-[#09090b]";
+const metricLabelCls = "text-[11px] font-semibold text-[#71717a] uppercase tracking-wider";
+const metricValueCls = "text-base font-bold text-[#09090b] mt-0.5 leading-snug";
+---
+
+<template x-if="biodata">
+  <div class="rounded-xl border border-[#e4e4e7] bg-white">
+    <div class="px-6 py-4 border-b border-[#e4e4e7]">
+      <h3 class="text-base font-semibold text-[#09090b]">Biodata Mahasiswa</h3>
+      <p class="text-xs text-[#71717a] mt-0.5">Identitas, data akademik, dan penempatan program Kampus Berdampak.</p>
+    </div>
+
+    <div class="px-6 py-5 space-y-5">
+      <!-- Identitas -->
+      <dl class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-4">
+        <div><dt class={labelCls}>Nama Lengkap</dt><dd class={valueCls} x-text="biodata.nama"></dd></div>
+        <div><dt class={labelCls}>NIM</dt><dd class={valueCls} x-text="biodata.nim"></dd></div>
+        <div><dt class={labelCls}>Program Studi</dt><dd class={valueCls} x-text="biodata.prodi"></dd></div>
+        <div><dt class={labelCls}>Email</dt><dd class={`${valueCls} break-all`} x-text="biodata.email"></dd></div>
+        <div><dt class={labelCls}>No WA</dt><dd class={valueCls} x-text="biodata.telepon"></dd></div>
+        <div><dt class={labelCls}>Periode</dt><dd class={valueCls} x-text="`${biodata.kodePeriode} (${biodata.tahunAjaran})`"></dd></div>
+      </dl>
+
+      <!-- Metrik Akademik (pola sama dengan Detail Pelamar) -->
+      <div class="grid grid-cols-3 gap-3 max-w-md pt-4 border-t border-[#e4e4e7]">
+        <div class="flex flex-col">
+          <span class={metricLabelCls}>IPK</span>
+          <span class={metricValueCls} x-text="Number(biodata.ipk).toFixed(2)"></span>
+        </div>
+        <div class="flex flex-col">
+          <span class={metricLabelCls}>SKS Lulus</span>
+          <span class={metricValueCls} x-text="biodata.sksLulus"></span>
+        </div>
+        <div class="flex flex-col">
+          <span class={metricLabelCls}>Semester</span>
+          <span class={metricValueCls} x-text="biodata.semester"></span>
+        </div>
+      </div>
+
+      <!-- Penempatan Program -->
+      <dl class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-4 pt-4 border-t border-[#e4e4e7]">
+        <div><dt class={labelCls}>Skema</dt><dd class={valueCls} x-text="biodata.skema"></dd></div>
+        <div><dt class={labelCls}>Tempat Magang / Mitra</dt><dd class={valueCls} x-text="biodata.mitra"></dd></div>
+        <div><dt class={labelCls}>Program</dt><dd class={valueCls} x-text="biodata.program"></dd></div>
+        <div><dt class={labelCls}>Dosen Pembimbing</dt><dd class={valueCls} x-text="biodata.dosen"></dd></div>
+        <div>
+          <dt class={labelCls}>Bimbingan</dt>
+          <dd class={valueCls} x-text="`${biodata.mingguKegiatan} minggu kegiatan · ${biodata.jumlahBimbingan}x bimbingan`"></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</template>

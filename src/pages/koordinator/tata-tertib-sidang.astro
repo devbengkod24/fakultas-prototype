@@ -1,0 +1,19 @@
+---
+// src/pages/koordinator/tata-tertib-sidang.astro
+// CRUD Tata Tertib Sidang (Koordinator). Logika: src/scripts/admin/tata-tertib-sidang.ts
+import AdminShell from "../../layouts/AdminShell.astro";
+import TataTertibTable from "../../components/admin/sidang/TataTertibTable.astro";
+import TataTertibModals from "../../components/admin/sidang/TataTertibModals.astro";
+---
+
+<AdminShell currentTab="tata-tertib-sidang">
+  <section
+    id="section-tata-tertib-sidang"
+    x-data="tataTertibSidang"
+    @tata-tertib:tambah.window="bukaTambah()"
+    class="flex flex-col flex-1 min-h-0 gap-4 pr-1 overflow-y-auto tab-content"
+  >
+    <TataTertibTable />
+    <TataTertibModals />
+  </section>
+</AdminShell>

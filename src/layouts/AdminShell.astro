@@ -42,6 +42,12 @@ const tabMetaMap: Record<string, { label: string; title: string; subtitle: strin
     subtitle: 'Berikut data periode yang sinkron dengan database tahun ajaran pada SIADIN',
     actionButton: '',
   },
+  'matkul-konversi': {
+    label: 'KB / Matkul Konversi',
+    title: 'Mata Kuliah Konversi',
+    subtitle: 'Kelola daftar mata kuliah yang dapat dipilih mahasiswa untuk konversi SKS.',
+    actionButton: '<button type="button" onclick="window.dispatchEvent(new CustomEvent(\'matkul-konversi:tambah\'))" class="inline-flex items-center gap-2 h-9 px-4 text-sm font-medium rounded-md bg-[#0655a7] hover:bg-[#0655a7]/90 text-white transition-colors shadow-none"><i data-lucide="plus" class="w-4 h-4"></i><span>Tambah Mata Kuliah</span></button>',
+  },
   'form-pendaftaran': {
     label: 'KB / Form Pendaftaran',
     title: 'Form Pendaftaran Mahasiswa',
@@ -114,6 +120,12 @@ const tabMetaMap: Record<string, { label: string; title: string; subtitle: strin
     subtitle: 'Berikut data sidang yang sudah diploting jadwalnya.',
     actionButton: '',
   },
+  'tata-tertib-sidang': {
+    label: 'Sidang KP / Tata Tertib Sidang',
+    title: 'Tata Tertib Sidang',
+    subtitle: 'Kelola ketentuan sidang yang ditampilkan kepada mahasiswa pada menu Sidang.',
+    actionButton: '<button type="button" onclick="window.dispatchEvent(new CustomEvent(\'tata-tertib:tambah\'))" class="inline-flex items-center gap-2 h-9 px-4 text-sm font-medium rounded-md bg-[#0655a7] hover:bg-[#0655a7]/90 text-white transition-colors shadow-none"><i data-lucide="plus" class="w-4 h-4"></i><span>Tambah Tata Tertib</span></button>',
+  },
   sidang: {
     label: 'Sidang',
     title: 'Sidang Kampus Berdampak',
@@ -149,10 +161,10 @@ const displayTitle = pageTitle || meta.title;
 const displaySubtitle = subtitle || meta.subtitle;
 const displayActionButton = actionButton !== undefined ? actionButton : meta.actionButton;
 
-const isMbkmActive = ['mbkm', 'form-pendaftaran', 'periode'].includes(activeTabKey);
+const isMbkmActive = ['mbkm', 'form-pendaftaran', 'periode', 'matkul-konversi'].includes(activeTabKey);
 const isMahasiswaActive = ['data-mahasiswa', 'pelamar', 'mhs-data', 'mhs-pelamar', 'logbook'].includes(activeTabKey);
 const isDosenActive = ['koordinator', 'dosen-data', 'dosen-update', 'update-dosen', 'logbook-bimbingan'].includes(activeTabKey);
-const isSidangActive = ['sidang', 'plotting-jadwal', 'hasil-sidang'].includes(activeTabKey);
+const isSidangActive = ['sidang', 'plotting-jadwal', 'hasil-sidang', 'tata-tertib-sidang'].includes(activeTabKey);
 
 const activeGroup = isMahasiswaActive ? 'mahasiswa' : isDosenActive ? 'dosen' : isSidangActive ? 'sidang' : isMbkmActive ? 'mbkm' : '';
 ---
@@ -536,6 +548,17 @@ const activeGroup = isMahasiswaActive ? 'mahasiswa' : isDosenActive ? 'dosen' : 
                   <span class:list={["sub-active-bar absolute left-0 top-2 bottom-2 w-1 bg-[#0655a7] rounded-r-md", activeTabKey === 'hasil-sidang' ? '' : 'hidden']}></span>
                   <span>Hasil Sidang</span>
                 </a>
+                <a
+                  href="/koordinator/tata-tertib-sidang"
+                  id="nav-sub-sidang-tata-tertib"
+                  class:list={[
+                    "nav-sub-item relative ml-4 pl-4 pr-2 py-3 rounded-lg text-sm hover:text-[#0655a7] hover:bg-blue-50/60 font-medium text-left transition-colors flex items-center",
+                    activeTabKey === 'tata-tertib-sidang' ? 'nav-sub-active' : 'text-[#71717a]'
+                  ]}
+                >
+                  <span class:list={["sub-active-bar absolute left-0 top-2 bottom-2 w-1 bg-[#0655a7] rounded-r-md", activeTabKey === 'tata-tertib-sidang' ? '' : 'hidden']}></span>
+                  <span>Tata Tertib Sidang</span>
+                </a>
               </div>
             </div>
 
@@ -583,6 +606,17 @@ const activeGroup = isMahasiswaActive ? 'mahasiswa' : isDosenActive ? 'dosen' : 
                 >
                   <span class:list={["sub-active-bar absolute left-0 top-2 bottom-2 w-1 bg-[#0655a7] rounded-r-md", activeTabKey === 'periode' ? '' : 'hidden']}></span>
                   <span>Periode KB</span>
+                </a>
+                <a
+                  href="/koordinator/matkul-konversi"
+                  id="nav-sub-mbkm-matkul-konversi"
+                  class:list={[
+                    "nav-sub-item relative ml-4 pl-4 pr-2 py-3 rounded-lg text-sm hover:text-[#0655a7] hover:bg-blue-50/60 font-medium text-left transition-colors flex items-center",
+                    activeTabKey === 'matkul-konversi' ? 'nav-sub-active' : 'text-[#71717a]'
+                  ]}
+                >
+                  <span class:list={["sub-active-bar absolute left-0 top-2 bottom-2 w-1 bg-[#0655a7] rounded-r-md", activeTabKey === 'matkul-konversi' ? '' : 'hidden']}></span>
+                  <span>Matkul Konversi</span>
                 </a>
               </div>
             </div>

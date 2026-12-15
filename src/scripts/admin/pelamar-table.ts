@@ -10,6 +10,20 @@ let pendaftarActiveStatusTab = 'berkas'; // 'baru' | 'wawancara' | 'hasil'
 let pendaftarViewMode = 'kartu'; // 'kartu' | 'tabel'
 let pendaftarSort = 'terbaru';
 let pelamarSearchQuery = '';
+
+/**
+ * Lampiran berkas yang ditampilkan mengikuti dokumen aktif di Form Pendaftaran
+ * (mis. jika syarat hanya Transkrip & CV, tombol Portofolio tidak dirender).
+ * Transkrip punya tombol tersendiri ("Lihat Transkrip"), jadi tidak masuk daftar ini.
+ */
+const LAMPIRAN_DOC_KEY = { cv: 'cv', portfolio: 'portofolio', portofolio: 'portofolio' };
+function getLampiranAktif(item) {
+  const docs = typeof formPendaftaranConfig !== 'undefined' ? formPendaftaranConfig.docs || {} : {};
+  return (item.links || []).filter((l) => {
+    const key = LAMPIRAN_DOC_KEY[String(l.label || '').toLowerCase()];
+    return !key || !docs[key] || docs[key].active !== false;
+  });
+}
 let pelamarFilterKontributor = 'semua'; // default: 'semua' (Bengkel Koding, IDSS Laboratory, Dicoding Indonesia)
 let pelamarFilterProdi = 'semua';
 let pelamarCurrentPage = 1;
@@ -414,16 +428,19 @@ function renderPelamarTable() {
                         <span>Lampiran Berkas</span>
                       </div>
                       <div class="flex items-stretch gap-2">
-                        ${(item.links || [])
+                        ${getLampiranAktif(item).length === 0
+                          ? `<div class="flex-1 inline-flex items-center h-9 px-3 rounded-md border border-dashed border-[#e4e4e7] text-xs text-[#71717a]">Tidak ada lampiran berkas lain</div>`
+                          : ''}
+                        ${getLampiranAktif(item)
                           .map(
                             (l) => `
                             <a
                               href="${l.url}"
                               target="_blank"
                               rel="noopener noreferrer"
-                              class="flex-1 inline-flex items-center justify-center gap-2 h-9 px-3 rounded-md border border-[#e4e4e7] bg-white hover:bg-[#f4f4f5] text-sm font-medium text-[#09090b] transition-colors"
+                              class="flex-1 min-w-0 inline-flex items-center justify-center gap-2 h-9 px-3 rounded-md border border-[#e4e4e7] bg-white hover:bg-[#f4f4f5] text-sm font-medium text-[#09090b] transition-colors whitespace-nowrap"
                             >
-                              <i data-lucide="${l.label === 'CV' ? 'file-text' : 'folder-open'}" class="w-4 h-4 text-[#71717a]"></i>
+                              <i data-lucide="${l.label === 'CV' ? 'file-text' : 'folder-open'}" class="w-4 h-4 text-[#71717a] shrink-0"></i>
                               <span>Lihat ${l.label}</span>
                             </a>
                           `
@@ -702,6 +719,7 @@ function jadwalkanWawancaraDariTabel(id) {
 // Window Global Bridge (Backward Compatibility & Inline Event Handlers)
 // ------------------------------------------------------------------------------
 if (typeof window !== "undefined") {
+  (window as any).getLampiranAktif = getLampiranAktif;
   if (!(window as any).__pelamarActionMenuListenerBound) {
     (window as any).__pelamarActionMenuListenerBound = true;
     document.addEventListener('click', (e) => {

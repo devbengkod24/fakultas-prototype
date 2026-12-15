@@ -11,7 +11,7 @@ const enrichedPengumuman = MOCK_PENGUMUMAN_DOSEN.map((item) => ({
     item.id === 'pg-1'
       ? 'Dosen Pembimbing & Penguji Sidang'
       : item.id === 'pg-2'
-      ? 'Seluruh Dosen Pembimbing MBKM'
+      ? 'Seluruh Dosen Pembimbing Kampus Berdampak'
       : 'Dosen Pembimbing & Tim Kurikulum Prodi',
   fileType: item.lampiranNama?.endsWith('.pdf')
     ? 'PDF'
@@ -31,7 +31,7 @@ const totalPinned = enrichedPengumuman.filter((p) => p.isPinned).length;
   activeNav="pengumuman"
   breadcrumb="Dashboard > Pengumuman"
   pageTitle="Pengumuman"
-  subtitle="Papan edaran informasi resmi, regulasi bimbingan MBKM, dan jadwal evaluasi bagi Dosen Pembimbing."
+  subtitle="Papan edaran informasi resmi, regulasi bimbingan Kampus Berdampak, dan jadwal evaluasi bagi Dosen Pembimbing."
 >
   <div slot="header-actions" class="hidden sm:flex items-center gap-2">
     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium bg-[#114d91]/10 text-[#0655a7] border border-[#0655a7]/20">
@@ -478,7 +478,7 @@ const totalPinned = enrichedPengumuman.filter((p) => p.isPinned).length;
         <div class="p-4 bg-[#f8fafc] border-t border-[#e4e4e7] flex flex-col sm:flex-row items-center justify-between gap-3">
           <span class="text-xs text-[#71717a] flex items-center gap-1.5">
             <i data-lucide="badge-check" class="w-4 h-4 text-emerald-600"></i>
-            <span>Diterbitkan oleh Tim Pengelola MBKM FIK Udinus</span>
+            <span>Diterbitkan oleh Tim Pengelola Kampus Berdampak FIK Udinus</span>
           </span>
 
           <div class="flex items-center gap-2 w-full sm:w-auto justify-end">

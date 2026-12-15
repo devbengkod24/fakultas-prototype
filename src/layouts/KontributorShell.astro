@@ -18,13 +18,13 @@ const {
   activeNav = "dashboard",
   breadcrumbTitle = activeNav === 'dashboard' ? 'Dashboard' :
                     activeNav === 'pengumuman' ? 'Pengumuman' :
-                    activeNav === 'program' ? 'Kelola MBKM' :
+                    activeNav === 'program' ? 'Kelola Kampus Berdampak' :
                     activeNav === 'anggota' ? 'Anggota' :
                     activeNav === 'seleksi' ? 'Pendaftar' :
                     activeNav === 'log-aktivitas' ? 'Log Aktivitas' :
                     'Dashboard',
   pageTitle,
-  subtitle = "Ringkasan operasional program MBKM binaan, pendaftar baru, dan aktivitas bimbingan mahasiswa.",
+  subtitle = "Ringkasan operasional program Kampus Berdampak binaan, pendaftar baru, dan aktivitas bimbingan mahasiswa.",
   actionButton = '',
   hidePageHeader = true
 } = Astro.props;
@@ -237,7 +237,7 @@ const isMbkmActive = activeNav === 'program' || activeNav === 'kelola-cms';
             >
               <div class="flex items-center gap-3">
                 <i data-lucide="folder-kanban" class={`w-4 h-4 shrink-0 ${isMbkmActive ? 'text-[#0655a7]' : 'text-[#71717a]'}`}></i>
-                <span class="truncate">Kelola MBKM</span>
+                <span class="truncate">Kelola Kampus Berdampak</span>
               </div>
               <i
                 id="group-mbkm-arrow"
@@ -788,7 +788,7 @@ const isMbkmActive = activeNav === 'program' || activeNav === 'kelola-cms';
         return;
       }
 
-      statusText.innerHTML = `<span class="flex items-center gap-1 font-bold text-emerald-700"><i data-lucide="check-circle" class="w-3 h-3"></i> Terverifikasi SIAKAD (Memenuhi Syarat MBKM)</span>`;
+      statusText.innerHTML = `<span class="flex items-center gap-1 font-bold text-emerald-700"><i data-lucide="check-circle" class="w-3 h-3"></i> Terverifikasi SIAKAD (Memenuhi Syarat Kampus Berdampak)</span>`;
       nameText.textContent = "Arya Wicaksana Dewanto";
       prodiText.textContent = "Teknik Informatika (S1) • Semester 7";
       box.className = "p-3 bg-emerald-50 rounded-lg border border-emerald-200 text-xs space-y-1";

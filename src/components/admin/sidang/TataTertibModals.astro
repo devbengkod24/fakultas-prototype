@@ -1,0 +1,113 @@
+---
+// src/components/admin/sidang/TataTertibModals.astro
+// Modal Tambah/Edit (Create/Update) & Konfirmasi Hapus (Delete) Tata Tertib Sidang.
+// Wajib dirender di dalam scope x-data="tataTertibSidang". Gaya mengikuti ModalBuatPengumuman.
+const fieldCls =
+  "w-full rounded-md border bg-white text-sm focus:outline-none focus:ring-1";
+const btnOutlineCls =
+  "inline-flex items-center justify-center h-9 px-4 text-sm font-medium rounded-md border border-[#e4e4e7] bg-white hover:bg-[#f4f4f5] text-[#09090b] transition-colors";
+---
+
+<!-- 1. Modal Tambah / Edit Tata Tertib -->
+<div
+  id="modal-tata-tertib"
+  x-show="formOpen"
+  x-cloak
+  @keydown.escape.window="tutupForm()"
+  @click.self="tutupForm()"
+  class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+>
+  <div class="bg-white rounded-lg border border-[#e4e4e7] shadow-lg max-w-lg w-full p-6 space-y-4 text-sm">
+    <div class="flex items-center justify-between pb-3 border-b border-[#e4e4e7]">
+      <h3 class="text-lg font-semibold text-[#09090b]" x-text="isEdit ? 'Edit Tata Tertib' : 'Tambah Tata Tertib'"></h3>
+      <button type="button" @click="tutupForm()" class="text-[#71717a] hover:text-[#09090b] p-1 rounded-md" aria-label="Tutup modal">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <form @submit.prevent="simpan()" class="space-y-4" novalidate>
+      <div class="space-y-1.5">
+        <label for="tata-tertib-judul" class="font-medium text-[#09090b] text-sm">Judul Tata Tertib *</label>
+        <input
+          id="tata-tertib-judul"
+          name="judul"
+          type="text"
+          x-model="form.judul"
+          placeholder="Contoh: Kehadiran"
+          class={`h-9 px-3 ${fieldCls}`}
+          :class="errors.judul ? 'border-rose-300 focus:ring-rose-400' : 'border-[#e4e4e7] focus:ring-[#0655a7]'"
+        />
+        <p x-show="errors.judul" x-cloak class="text-xs text-rose-600" x-text="errors.judul"></p>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="tata-tertib-isi" class="font-medium text-[#09090b] text-sm">Isi Tata Tertib *</label>
+        <textarea
+          id="tata-tertib-isi"
+          name="isi"
+          rows="4"
+          x-model="form.isi"
+          placeholder="Tuliskan ketentuan yang wajib dipatuhi peserta sidang..."
+          class={`p-3 leading-relaxed ${fieldCls}`}
+          :class="errors.isi ? 'border-rose-300 focus:ring-rose-400' : 'border-[#e4e4e7] focus:ring-[#0655a7]'"
+        ></textarea>
+        <p x-show="errors.isi" x-cloak class="text-xs text-rose-600" x-text="errors.isi"></p>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="tata-tertib-status" class="font-medium text-[#09090b] text-sm">Status Publikasi *</label>
+        <select
+          id="tata-tertib-status"
+          name="status"
+          x-model="form.status"
+          class={`h-9 px-3 border-[#e4e4e7] focus:ring-[#0655a7] ${fieldCls}`}
+        >
+          <option value="published">Dipublikasikan</option>
+          <option value="draft">Draf</option>
+        </select>
+        <p class="text-xs text-[#71717a]">Status Draf tidak ditampilkan kepada mahasiswa.</p>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-4 border-t border-[#e4e4e7]">
+        <button type="button" @click="tutupForm()" class={btnOutlineCls}>Batal</button>
+        <button
+          type="submit"
+          class="inline-flex items-center justify-center gap-2 h-9 px-4 text-sm font-medium rounded-md bg-[#0655a7] hover:bg-[#0655a7]/90 text-white transition-colors"
+        >
+          Simpan
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 2. Modal Konfirmasi Hapus Tata Tertib -->
+<div
+  id="modal-delete-tata-tertib"
+  x-show="deleteTarget"
+  x-cloak
+  @click.self="deleteTarget = null"
+  class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+>
+  <div class="bg-white rounded-lg border border-[#e4e4e7] shadow-lg max-w-sm w-full p-6 space-y-4 text-sm">
+    <div class="space-y-1">
+      <h3 class="text-lg font-semibold text-[#09090b]">Konfirmasi Hapus</h3>
+      <p class="text-sm text-[#71717a] leading-relaxed">
+        Apakah Anda yakin ingin menghapus tata tertib
+        <span class="font-semibold text-[#09090b]" x-text="deleteTarget ? ` “${deleteTarget.judul}”` : ''"></span>?
+        Tindakan ini tidak dapat dibatalkan.
+      </p>
+    </div>
+    <div class="flex items-center justify-end gap-2 pt-4 border-t border-[#e4e4e7]">
+      <button type="button" @click="deleteTarget = null" class={btnOutlineCls}>Batal</button>
+      <button
+        type="button"
+        id="btn-confirm-delete-tata-tertib"
+        @click="hapus()"
+        class="inline-flex items-center justify-center h-9 px-4 text-sm font-medium rounded-md bg-red-600 hover:bg-red-700 text-white transition-colors"
+      >
+        Hapus
+      </button>
+    </div>
+  </div>
+</div>

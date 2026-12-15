@@ -1,6 +1,7 @@
 ---
 // src/pages/dosen/laporan-akhir.astro
 import DosenShell from '../../layouts/DosenShell.astro';
+import { students as mahasiswaBimbingan } from '../../data/dosenMahasiswaData';
 
 // Data mahasiswa bimbingan laporan akhir (persis seperti logbook)
 const students = [
@@ -36,7 +37,13 @@ const students = [
   }
 ];
 
-const studentsJson = JSON.stringify(students);
+// Terakhir Bimbingan diambil dari data Mahasiswa Bimbingan (dipindah dari tabel menu tersebut)
+const studentsJson = JSON.stringify(
+  students.map((s) => ({
+    ...s,
+    terakhirBimbingan: mahasiswaBimbingan.find((m) => m.nim === s.nim)?.terakhirBimbingan ?? '-',
+  }))
+);
 ---
 
 <DosenShell
@@ -83,8 +90,8 @@ const studentsJson = JSON.stringify(students);
             <tr class="border-b border-[#e2e8f0] bg-white">
               <th class="w-12 px-4 py-3 text-xs font-medium text-[#64748b] text-center">No</th>
               <th class="px-4 py-3 text-xs font-medium text-[#64748b]">Mahasiswa</th>
-              <th class="px-4 py-3 text-xs font-medium text-[#64748b] text-center">NIM</th>
               <th class="px-4 py-3 text-xs font-medium text-[#64748b] text-center">Bimbingan Disetujui</th>
+              <th class="px-4 py-3 text-xs font-medium text-[#64748b] text-center">Terakhir Bimbingan</th>
               <th class="px-4 py-3 text-xs font-medium text-[#64748b] text-center">Progress</th>
               <th class="px-4 py-3 text-xs font-medium text-[#64748b] text-center">Status</th>
               <th class="px-4 py-3 text-xs font-medium text-[#64748b] text-center">Aksi</th>
@@ -96,21 +103,24 @@ const studentsJson = JSON.stringify(students);
                 <!-- No. -->
                 <td class="px-4 py-3 text-xs text-[#64748b] text-center" x-text="idx + 1"></td>
 
-                <!-- Mahasiswa (Initial circle + Capitalized name) -->
+                <!-- Mahasiswa (Initial circle + Nama, NIM di bawahnya — sama dengan menu Mahasiswa Bimbingan) -->
                 <td class="px-4 py-3">
                   <div class="flex items-center gap-3">
                     <div class="h-9 w-9 rounded-full bg-blue-50 text-[#1063B9] flex items-center justify-center font-semibold text-xs shrink-0 border border-blue-100">
                       <span x-text="row.initials"></span>
                     </div>
-                    <span class="font-medium text-sm text-[#0f172a]" x-text="row.nama"></span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-semibold text-sm text-[#0f172a] truncate" x-text="row.nama"></span>
+                      <span class="text-xs text-[#64748b] mt-0.5" x-text="row.nim"></span>
+                    </div>
                   </div>
                 </td>
 
-                <!-- NIM (Font diselaraskan sama seperti kolom lain tanpa font-mono) -->
-                <td class="px-4 py-3 text-center text-sm text-[#0f172a]" x-text="row.nim"></td>
-
                 <!-- Bimbingan Disetujui (dari 5) -->
                 <td class="px-4 py-3 text-center text-sm text-[#0f172a]" x-text="row.bimbinganDisetujui + ' / 5'"></td>
+
+                <!-- Terakhir Bimbingan (dipindah dari menu Mahasiswa Bimbingan) -->
+                <td class="px-4 py-3 text-center text-sm text-[#0f172a] whitespace-nowrap" x-text="row.terakhirBimbingan"></td>
 
                 <!-- Progress -->
                 <td class="px-4 py-3 text-center text-sm text-[#0f172a]" x-text="row.progress"></td>

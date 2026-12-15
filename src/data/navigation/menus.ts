@@ -34,7 +34,7 @@ export const navigationMenus: Record<string, RoleNavConfig> = {
   },
   mahasiswa: {
     role: "mahasiswa",
-    roleTitle: "Mahasiswa MBKM",
+    roleTitle: "Mahasiswa Kampus Berdampak",
     items: [
       { id: "dashboard", label: "Dashboard", href: "/mahasiswa/dashboard", icon: "layout-dashboard" },
       { id: "pengumuman", label: "Pengumuman", href: "/mahasiswa/pengumuman", icon: "megaphone" },

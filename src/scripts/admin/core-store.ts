@@ -118,10 +118,10 @@ document.addEventListener('alpine:init', () => {
       if (['dosen-data', 'dosen-update', 'update-dosen'].includes(tab)) {
         this.dosenSubmenuOpen = true;
       }
-      if (['form-pendaftaran', 'periode'].includes(tab)) {
+      if (['form-pendaftaran', 'periode', 'matkul-konversi'].includes(tab)) {
         this.mbkmSubmenuOpen = true;
       }
-      if (['plotting-jadwal', 'hasil-sidang'].includes(tab)) {
+      if (['plotting-jadwal', 'hasil-sidang', 'tata-tertib-sidang'].includes(tab)) {
         this.sidangSubmenuOpen = true;
       }
       this.refreshIcons();

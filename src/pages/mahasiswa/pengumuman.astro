@@ -17,8 +17,8 @@ const pengumuman = [
   },
   {
     id: 3, sumber: 'Global', dibaca: true, tanggal: '10 Okt 2025',
-    judul: 'Jadwal Pembekalan MBKM',
-    isi: 'Koordinator MBKM Fakultas mengundang seluruh mahasiswa untuk mengikuti pembekalan teknis pendaftaran yang akan dilaksanakan pada 22 Oktober 2025.'
+    judul: 'Jadwal Pembekalan Kampus Berdampak',
+    isi: 'Koordinator Kampus Berdampak Fakultas mengundang seluruh mahasiswa untuk mengikuti pembekalan teknis pendaftaran yang akan dilaksanakan pada 22 Oktober 2025.'
   }
 ];
 // Badge asal pengumuman: Global (Koordinator MBKM fakultas) atau Mitra (penyelenggara program).
@@ -30,7 +30,7 @@ const awalDibaca = pengumuman.filter((p) => p.dibaca).map((p) => p.id);
 ---
 
 <MahasiswaShell
-  title="Papan Pengumuman MBKM | Mahasiswa - FIK Udinus"
+  title="Papan Pengumuman Kampus Berdampak | Mahasiswa - FIK Udinus"
   activeNav="pengumuman"
   pageTitle="Pengumuman & Informasi Program"
   breadcrumb="Pengumuman"
@@ -49,7 +49,7 @@ const awalDibaca = pengumuman.filter((p) => p.dibaca).map((p) => p.id);
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div>
         <h2 class="text-[20px] leading-[28px] font-normal text-[#09090b]">Pengumuman & Informasi</h2>
-        <p class="text-[14px] leading-[20px] text-[#71717a]">Informasi terkait perubahan status pendaftaran, koordinasi MBKM, serta revisi mata kuliah konversi.</p>
+        <p class="text-[14px] leading-[20px] text-[#71717a]">Informasi terkait perubahan status pendaftaran, koordinasi Kampus Berdampak, serta revisi mata kuliah konversi.</p>
       </div>
       <div class="flex items-center gap-3">
         <span class="text-[12px] text-[#71717a]" x-text="belum > 0 ? belum + ' belum dibaca' : 'Semua sudah dibaca'"></span>

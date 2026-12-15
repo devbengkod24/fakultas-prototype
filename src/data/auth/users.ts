@@ -16,7 +16,7 @@ export const DEMO_ACCOUNTS: UserAccount[] = [
     email: "admin@dinus.ac.id",
     password: "password",
     role: "admin",
-    roleName: "Koordinator MBKM / Admin",
+    roleName: "Koordinator Kampus Berdampak / Admin",
     identifier: "0686.11.2012.441",
     avatar: "NA",
     redirectUrl: "/koordinator/dashboard",
@@ -49,10 +49,10 @@ export const DEMO_ACCOUNTS: UserAccount[] = [
     email: "mahasiswa@dinus.ac.id",
     password: "password",
     role: "mahasiswa",
-    roleName: "Mahasiswa MBKM",
+    roleName: "Mahasiswa Kampus Berdampak",
     identifier: "A11.2021.13782",
     avatar: "AR",
     redirectUrl: "/mahasiswa/dashboard",
-    description: "Pendaftaran program MBKM, cek status pengajuan, dan logbook kegiatan."
+    description: "Pendaftaran program Kampus Berdampak, cek status pengajuan, dan logbook kegiatan."
   }
 ];

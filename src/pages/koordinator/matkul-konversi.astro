@@ -1,0 +1,19 @@
+---
+// src/pages/koordinator/matkul-konversi.astro
+// CRUD Mata Kuliah Konversi (Koordinator). Logika: src/scripts/admin/matkul-konversi.ts
+import AdminShell from "../../layouts/AdminShell.astro";
+import MatkulKonversiTable from "../../components/admin/konversi/MatkulKonversiTable.astro";
+import MatkulKonversiModals from "../../components/admin/konversi/MatkulKonversiModals.astro";
+---
+
+<AdminShell currentTab="matkul-konversi">
+  <section
+    id="section-matkul-konversi"
+    x-data="matkulKonversi"
+    @matkul-konversi:tambah.window="bukaTambah()"
+    class="flex flex-col flex-1 min-h-0 gap-4 pr-1 overflow-y-auto tab-content"
+  >
+    <MatkulKonversiTable />
+    <MatkulKonversiModals />
+  </section>
+</AdminShell>

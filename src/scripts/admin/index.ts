@@ -32,6 +32,8 @@ import * as pelamar_evaluasi from "./pelamar-evaluasi";
 import * as semua_mahasiswa from "./semua-mahasiswa";
 import * as init from "./init";
 import * as sidang_konversi from "./sidang-konversi";
+import * as tata_tertib_sidang from "./tata-tertib-sidang";
+import * as matkul_konversi from "./matkul-konversi";
 
 // Re-export all domain modules
 export {
@@ -59,6 +61,8 @@ export {
   semua_mahasiswa,
   init,
   sidang_konversi,
+  tata_tertib_sidang,
+  matkul_konversi,
 };
 
 console.log("[AdminShell] Modular TypeScript controller initialized successfully.");
